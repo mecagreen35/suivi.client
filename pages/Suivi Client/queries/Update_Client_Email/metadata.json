@@ -5,7 +5,7 @@
   "pluginType": "DB",
   "unpublishedAction": {
     "actionConfiguration": {
-      "body": "UPDATE public.\"Clients\" \nSET \"Email\" = '{{ inp_client_email.text }}'\nWHERE \"ID_Client\" = '{{ Get_Suivi_Client.data[0]?.ID_Client }}';",
+      "body": "UPDATE public.\"Clients\"\nSET \n  \"Email\" = '{{ inp_client_email.text }}',\n  \"Email_Date_Saisie_Client\" = NOW()\nWHERE \"ID_Client\" = '{{ Get_Suivi_Client.data[0]?.ID_Client }}';",
       "encodeParamsToggle": true,
       "paginationType": "NONE",
       "pluginSpecifiedTemplates": [
