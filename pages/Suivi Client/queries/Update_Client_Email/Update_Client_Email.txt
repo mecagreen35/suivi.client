@@ -1,3 +1,5 @@
-UPDATE public."Clients" 
-SET "Email" = '{{ inp_client_email.text }}'
+UPDATE public."Clients"
+SET 
+  "Email" = '{{ inp_client_email.text }}',
+  "Email_Date_Saisie_Client" = NOW()
 WHERE "ID_Client" = '{{ Get_Suivi_Client.data[0]?.ID_Client }}';

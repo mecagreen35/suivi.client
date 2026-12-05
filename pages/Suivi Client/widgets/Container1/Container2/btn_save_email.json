@@ -6,10 +6,17 @@
   "buttonColor": "#15803d",
   "buttonVariant": "SECONDARY",
   "disabledWhenInvalid": false,
-  "dynamicBindingPathList": [],
+  "dynamicBindingPathList": [
+    {
+      "key": "isDisabled"
+    }
+  ],
   "dynamicPropertyPathList": [
     {
       "key": "onClick"
+    },
+    {
+      "key": "isDisabled"
     }
   ],
   "dynamicTriggerPathList": [
@@ -18,7 +25,7 @@
     }
   ],
   "isDefaultClickDisabled": true,
-  "isDisabled": false,
+  "isDisabled": "{{ !inp_client_email.isValid || !inp_client_email.text }}",
   "isLoading": false,
   "isVisible": true,
   "key": "pbxeuqv1xy",
@@ -31,8 +38,8 @@
   "mobileTopRow": 12,
   "needsErrorInfo": false,
   "onClick": "{{\n  Update_Client_Email.run()\n    .then(() => {\n      showAlert(\"Merci ! Votre adresse e-mail a été enregistrée.\", \"success\");\n      Get_Suivi_Client.run(); // Rafraîchit la page, ce qui cachera le formulaire car l'e-mail est maintenant connu.\n    })\n    .catch((err) => showAlert(\"Erreur lors de l'enregistrement.\", \"error\"))\n}}",
-  "originalBottomRow": 19,
-  "originalTopRow": 15,
+  "originalBottomRow": 17,
+  "originalTopRow": 13,
   "parentColumnSpace": 6.21875,
   "parentId": "gz04g84qz9",
   "parentRowSpace": 10,
